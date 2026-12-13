@@ -120,3 +120,12 @@
 9. [x] Not a code/prediction brief — n/a.
 10. [ ] Mock judge verdict quoting consequence + callback clauses? NOT RUN — same reason as item 8. The consequence clause ("locked my door") and callback chain ("my ladder / my window / my door") are named in this file instead.
 
+## Grader-sim (Builder, before handoff)
+
+- Reproduced the grader locally: read-only repo copy from `git archive HEAD` (dirs 0555, files 0444), /input read-only (0555), empty /output dirs chmod 0777, run as uid 65534 via setpriv, bare env (only MAKEFUN_INPUT_DIR + MAKEFUN_OUTPUT_DIR), official Node 22 (v22.21.1, copied to /tmp/node22/bin/node because uid 65534 cannot traverse the home dir — same binary, same version).
+- Run 1: exit 0. Run 2: exit 0. Outputs byte-identical (`diff -r` clean).
+- entry.txt: 168 bytes / 166 chars, 1 line, no trailing newline.
+- sha256: `a93d91c2a25d5dc9b8c70b2375c8219994f987701e060cd06e48efd1c5695528`
+- main.ts never chmods /output itself; it honours MAKEFUN_OUTPUT_DIR with fallback /output.
+- Committed HEAD: `4a48509ba7dccce24a43f0e60dfff65ed1dac9aa` (anchor `5217f80`, drand round 34778670; LICENSE commit `c1a01cc`).
+
